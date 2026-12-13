@@ -1,0 +1,43 @@
+table Predictions
+	lineageTag: 4f078cb7-0493-479d-81b2-23ffd9904e2c
+
+	column record_id
+		dataType: int64
+		lineageTag: 7c6a6b22-dd8f-498c-957b-735129a75a59
+		summarizeBy: none
+		sourceColumn: record_id
+
+	column y
+		dataType: int64
+		lineageTag: 74374072-54d0-4289-b1fb-35c533e5eb0a
+		summarizeBy: none
+		sourceColumn: y
+
+	column probability
+		dataType: double
+		lineageTag: 3d4c745f-aa88-4692-b140-e8998d7ef50a
+		summarizeBy: none
+		sourceColumn: probability
+
+	column predicted
+		dataType: int64
+		lineageTag: 71f61712-d7c5-4e97-b5b0-a1192586ec7f
+		summarizeBy: none
+		sourceColumn: predicted
+
+	column decile
+		dataType: int64
+		lineageTag: 2045a211-ff38-4263-828d-491ecaa50327
+		summarizeBy: none
+		sourceColumn: decile
+
+	column 'Score band' = ROUNDDOWN(Predictions[probability]*20,0)/20
+		dataType: double
+		formatString: 0%
+		lineageTag: 3c52a500-0504-4828-b84f-a7e1d5aa4f58
+		summarizeBy: none
+
+	partition Predictions = m
+		mode: import
+		source = Bank[Predictions]
+

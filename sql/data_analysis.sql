@@ -1,0 +1,14 @@
+SELECT COUNT(*) AS records, SUM(y) AS subscriptions, AVG(1.0*y) AS conversion FROM campaign_performance;
+SELECT AVG(balance) AS mean_balance, MIN(balance) AS minimum, MAX(balance) AS maximum FROM customer_profiles;
+SELECT "job", COUNT(*) AS records, SUM(y) AS subscriptions, AVG(1.0*y) AS conversion FROM customer_profiles JOIN campaign_performance USING(record_id) GROUP BY "job" ORDER BY conversion DESC;
+SELECT "age_group", COUNT(*) AS records, SUM(y) AS subscriptions, AVG(1.0*y) AS conversion FROM customer_profiles JOIN campaign_performance USING(record_id) GROUP BY "age_group" ORDER BY conversion DESC;
+SELECT "month_number", COUNT(*) AS records, SUM(y) AS subscriptions, AVG(1.0*y) AS conversion FROM customer_profiles JOIN campaign_performance USING(record_id) GROUP BY "month_number" ORDER BY conversion DESC;
+SELECT "loan", COUNT(*) AS records, SUM(y) AS subscriptions, AVG(1.0*y) AS conversion FROM customer_profiles JOIN campaign_performance USING(record_id) GROUP BY "loan" ORDER BY conversion DESC;
+SELECT "housing", COUNT(*) AS records, SUM(y) AS subscriptions, AVG(1.0*y) AS conversion FROM customer_profiles JOIN campaign_performance USING(record_id) GROUP BY "housing" ORDER BY conversion DESC;
+SELECT "education", COUNT(*) AS records, SUM(y) AS subscriptions, AVG(1.0*y) AS conversion FROM customer_profiles JOIN campaign_performance USING(record_id) GROUP BY "education" ORDER BY conversion DESC;
+SELECT "marital", COUNT(*) AS records, SUM(y) AS subscriptions, AVG(1.0*y) AS conversion FROM customer_profiles JOIN campaign_performance USING(record_id) GROUP BY "marital" ORDER BY conversion DESC;
+SELECT "contact", COUNT(*) AS records, SUM(y) AS subscriptions, AVG(1.0*y) AS conversion FROM customer_profiles JOIN campaign_performance USING(record_id) GROUP BY "contact" ORDER BY conversion DESC;
+SELECT "poutcome", COUNT(*) AS records, SUM(y) AS subscriptions, AVG(1.0*y) AS conversion FROM customer_profiles JOIN campaign_performance USING(record_id) GROUP BY "poutcome" ORDER BY conversion DESC;
+SELECT "balance_category", COUNT(*) AS records, SUM(y) AS subscriptions, AVG(1.0*y) AS conversion FROM customer_profiles JOIN campaign_performance USING(record_id) GROUP BY "balance_category" ORDER BY conversion DESC;
+SELECT "campaign_contact_group", COUNT(*) AS records, SUM(y) AS subscriptions, AVG(1.0*y) AS conversion FROM customer_profiles JOIN campaign_performance USING(record_id) GROUP BY "campaign_contact_group" ORDER BY conversion DESC;
+SELECT "default", COUNT(*) AS records, SUM(y) AS subscriptions, AVG(1.0*y) AS conversion FROM customer_profiles JOIN campaign_performance USING(record_id) GROUP BY "default" ORDER BY conversion DESC;

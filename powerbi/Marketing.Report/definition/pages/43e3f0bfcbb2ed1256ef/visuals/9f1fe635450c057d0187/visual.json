@@ -1,0 +1,140 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9f1fe635450c057d0187",
+  "position": {
+    "x": 832,
+    "y": 154,
+    "z": 8000,
+    "height": 355,
+    "width": 584,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Simulation"
+                    }
+                  },
+                  "Property": "fraction"
+                }
+              },
+              "queryRef": "Simulation.fraction",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Simulation"
+                    }
+                  },
+                  "Property": "strategy"
+                }
+              },
+              "queryRef": "Simulation.strategy"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Profiles"
+                    }
+                  },
+                  "Property": "Conversion Improvement"
+                }
+              },
+              "queryRef": "Profiles.Conversion Improvement"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Relative change vs random'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "25b441a9918a6141bc5c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Simulation"
+              }
+            },
+            "Property": "fraction"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2bdf84ca941b78e439a6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Profiles"
+              }
+            },
+            "Property": "Conversion Improvement"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "73ba51cf2592d3109e38",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Simulation"
+              }
+            },
+            "Property": "strategy"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

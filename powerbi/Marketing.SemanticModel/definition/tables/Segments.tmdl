@@ -1,0 +1,85 @@
+table Segments
+	lineageTag: a31e4fb5-ac46-408c-b185-cc17c9d3c721
+
+	column segment
+		dataType: int64
+		lineageTag: a436cd91-e5f0-4a03-9a15-e72a6888d02f
+		summarizeBy: none
+		sourceColumn: segment
+
+	column records
+		dataType: double
+		lineageTag: 0442320b-8739-42e8-8660-a45d4722d4ce
+		summarizeBy: none
+		sourceColumn: records
+
+	column age
+		dataType: double
+		lineageTag: cb31d308-a7d1-45b2-9e13-239a02b821f3
+		summarizeBy: none
+		sourceColumn: age
+
+	column balance
+		dataType: double
+		lineageTag: 423fbdc3-dc7d-48bc-96d4-29ac9e165eab
+		summarizeBy: none
+		sourceColumn: balance
+
+	column personal
+		dataType: double
+		lineageTag: ea76a7fb-df66-414b-b6f5-5db7d883c45d
+		summarizeBy: none
+		sourceColumn: personal
+
+	column housing
+		dataType: double
+		lineageTag: b7cac47b-b22d-4910-a94d-61b7da2ef5f4
+		summarizeBy: none
+		sourceColumn: housing
+
+	column prior_contact
+		dataType: double
+		lineageTag: 6ea846eb-6b30-4fb0-a584-e9cc0c4d6d3c
+		summarizeBy: none
+		sourceColumn: prior_contact
+
+	column prior_success
+		dataType: double
+		lineageTag: 2ba8cee4-6384-49f5-852f-e44c10f10c8a
+		summarizeBy: none
+		sourceColumn: prior_success
+
+	column conversion
+		dataType: double
+		lineageTag: 7e88d454-cf3b-488e-bbf1-0ffba206b1ed
+		summarizeBy: none
+		sourceColumn: conversion
+
+	column share
+		dataType: double
+		lineageTag: a2ab4369-cad0-4575-8d49-1057bd233a1d
+		summarizeBy: none
+		sourceColumn: share
+
+	column name
+		dataType: string
+		lineageTag: b1c43326-37cf-444c-b7f7-e05afd574197
+		summarizeBy: none
+		sourceColumn: name
+
+	column action
+		dataType: string
+		lineageTag: 9a3cb6ca-594d-4477-868c-fe2cb00dde48
+		summarizeBy: none
+		sourceColumn: action
+
+	column training_rate
+		dataType: double
+		lineageTag: 58182806-a2fb-479f-8062-fcbd1a64b677
+		summarizeBy: none
+		sourceColumn: training_rate
+
+	partition Segments = m
+		mode: import
+		source = Bank[Segments]
+

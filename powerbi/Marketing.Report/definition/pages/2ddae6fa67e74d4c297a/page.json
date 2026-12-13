@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "2ddae6fa67e74d4c297a",
+  "displayName": "Customer Segmentation",
+  "displayOption": "FitToPage",
+  "width": 1440,
+  "height": 900
+}

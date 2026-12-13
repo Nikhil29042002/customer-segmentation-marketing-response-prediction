@@ -1,0 +1,3 @@
+- Built a Python and SQLite analytics pipeline for 45,211 bank marketing records, executing 29 SQL analyses and profiling five K-Means segments.
+- Evaluated six classifiers using chronological validation and measured 0.659 test ROC-AUC and 0.566 F1 with logistic regression.
+- Simulated equal-budget targeting against 1,000 random draws per budget, measuring 65.78% versus 39.28% conversion at 20% reach, a 67.46% relative improvement.

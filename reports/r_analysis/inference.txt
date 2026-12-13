@@ -1,0 +1,88 @@
+     
+          0     1
+  no  33162  4805
+  yes  6760   484
+
+	Pearson's Chi-squared test
+
+data:  tab
+X-squared = 210.19, df = 1, p-value < 2.2e-16
+
+Smallest expected count 847.4379 Cramer V 0.06818503 
+     
+               0          1
+  no  0.87344273 0.12655727
+  yes 0.93318609 0.06681391
+Subscription rate difference for personal loan minus no loan -0.05974336 
+        [,1]     [,2]
+1%   -411.24  -649.58
+50%   733.00   417.00
+99% 13470.32 13163.16
+Large groups support Welch inference. Skew and extreme balances motivate a rank comparison. Independence cannot be verified without customer IDs.
+
+	Welch Two Sample t-test
+
+data:  yes and no
+t = 9.9335, df = 6339.8, p-value < 2.2e-16
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ 401.7712 599.3347
+sample estimates:
+mean of x mean of y 
+ 1804.268  1303.715 
+
+Mean EUR difference for subscribers versus non-subscribers 500.5529 
+
+	Wilcoxon rank sum test with continuity correction
+
+data:  yes and no
+W = 124589984, p-value < 2.2e-16
+alternative hypothesis: true location shift is not equal to 0
+
+Rank biserial effect 0.180123 
+
+	Spearman's rank correlation rho
+
+data:  bank$balance and bank$y
+S = 1.3857e+13, p-value < 2.2e-16
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+      rho 
+0.1002953 
+
+
+Call:
+glm(formula = y ~ age + balance + has_personal_loan + has_housing_loan + 
+    previous + previously_contacted, family = binomial(), data = training)
+
+Coefficients:
+                       Estimate Std. Error z value Pr(>|z|)    
+(Intercept)          -2.130e+00  1.133e-01 -18.801  < 2e-16 ***
+age                  -1.126e-02  2.573e-03  -4.377 1.20e-05 ***
+balance               2.592e-05  6.162e-06   4.207 2.58e-05 ***
+has_personal_loan    -2.624e-01  6.785e-02  -3.867  0.00011 ***
+has_housing_loan     -3.542e-01  4.914e-02  -7.208 5.69e-13 ***
+previous             -8.575e-03  2.706e-02  -0.317  0.75133    
+previously_contacted -1.181e-01  1.345e-01  -0.878  0.37977    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 14040  on 31646  degrees of freedom
+Residual deviance: 13940  on 31640  degrees of freedom
+AIC: 13954
+
+Number of Fisher Scoring iterations: 6
+
+                          odds      2.5 %    97.5 %
+(Intercept)          0.1188328 0.09516954 0.1483797
+age                  0.9888018 0.98382874 0.9938001
+balance              1.0000259 1.00001385 1.0000380
+has_personal_loan    0.7692089 0.67342312 0.8786191
+has_housing_loan     0.7017548 0.63732285 0.7727007
+previous             0.9914612 0.94024560 1.0454666
+previously_contacted 0.8885812 0.68267789 1.1565874
+Area under the curve: 0.6426
+95% CI: 0.6206-0.6647 (DeLong)
+Validation AUC measures ranking of future respondents. Loan and balance associations may reflect selection. Test messages in a controlled pilot.

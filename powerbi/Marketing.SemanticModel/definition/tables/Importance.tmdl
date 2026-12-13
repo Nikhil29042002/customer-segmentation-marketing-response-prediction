@@ -1,0 +1,29 @@
+table Importance
+	lineageTag: 7e80bf10-1802-4a5a-a302-c174df09e3e1
+
+	measure 'AUC decrease' = MAX(Importance[auc_drop])
+		formatString: 0.0000
+		lineageTag: 65eae54e-48c0-4c18-be16-2d06b5d82e5a
+
+	column feature
+		dataType: string
+		lineageTag: 73a6ba54-9883-4d7b-bcf1-5bddb7876491
+		summarizeBy: none
+		sourceColumn: feature
+
+	column auc_drop
+		dataType: double
+		lineageTag: ab2838b7-e907-460e-aca8-cd136a3809de
+		summarizeBy: none
+		sourceColumn: auc_drop
+
+	column std
+		dataType: double
+		lineageTag: de7cdaea-2851-4803-89c7-9335a14af22c
+		summarizeBy: none
+		sourceColumn: std
+
+	partition Importance = m
+		mode: import
+		source = Bank[Importance]
+

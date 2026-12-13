@@ -1,0 +1,91 @@
+table Simulation
+	lineageTag: 88b47045-811b-4383-8843-ccd5c9ace572
+
+	column strategy
+		dataType: string
+		lineageTag: dfee8df7-499a-4a50-b129-b71b50f22371
+		summarizeBy: none
+		sourceColumn: strategy
+
+	column fraction
+		dataType: double
+		lineageTag: ea70aa73-b5dc-4136-973b-eae4ce9f5553
+		summarizeBy: none
+		sourceColumn: fraction
+
+	column random_low
+		dataType: double
+		lineageTag: a8c7d302-b2f9-4ec4-89f5-4a43bc00f34b
+		summarizeBy: none
+		sourceColumn: random_low
+
+	column random_high
+		dataType: double
+		lineageTag: bbb52672-4721-45ec-9c9d-37d1822921b0
+		summarizeBy: none
+		sourceColumn: random_high
+
+	column targeted
+		dataType: double
+		lineageTag: bdedaec5-0f51-45d9-bab8-16cf3ff5bb2d
+		summarizeBy: none
+		sourceColumn: targeted
+
+	column conversions
+		dataType: double
+		lineageTag: 2f6eb29f-049d-4553-9d88-8b9d7af6d958
+		summarizeBy: none
+		sourceColumn: conversions
+
+	column rate
+		dataType: double
+		lineageTag: 931f00cd-f8e4-49d8-abd7-6ca6ef65f3e9
+		summarizeBy: none
+		sourceColumn: rate
+
+	column cost
+		dataType: double
+		lineageTag: c44cd93b-07e6-4eb4-adab-fe4cb048e668
+		summarizeBy: none
+		sourceColumn: cost
+
+	column contribution
+		dataType: double
+		lineageTag: e28d40d2-a93e-47d4-b99b-31a7c75bc76d
+		summarizeBy: none
+		sourceColumn: contribution
+
+	column profit
+		dataType: double
+		lineageTag: def54d87-4335-470a-b11e-fe13cb4a6592
+		summarizeBy: none
+		sourceColumn: profit
+
+	column cpa
+		dataType: double
+		lineageTag: 43957fdf-f9aa-4443-bb8c-0b4f2878a2d0
+		summarizeBy: none
+		sourceColumn: cpa
+
+	column roi_pct
+		dataType: double
+		lineageTag: 3675557c-365b-4e3d-9219-6f29a8930604
+		summarizeBy: none
+		sourceColumn: roi_pct
+
+	column lift
+		dataType: double
+		lineageTag: f05ec007-02ad-4a9c-9f19-09f551c2fd9e
+		summarizeBy: none
+		sourceColumn: lift
+
+	column improvement_pct
+		dataType: double
+		lineageTag: 823e5863-c64d-461c-b0ce-883d9a56bdbf
+		summarizeBy: none
+		sourceColumn: improvement_pct
+
+	partition Simulation = m
+		mode: import
+		source = Bank[Simulation]
+

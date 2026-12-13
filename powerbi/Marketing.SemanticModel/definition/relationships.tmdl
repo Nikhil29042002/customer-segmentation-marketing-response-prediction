@@ -1,0 +1,12 @@
+relationship Profiles_Segments
+	fromColumn: Profiles.segment
+	toColumn: Segments.segment
+
+relationship Campaign_Profiles
+	fromColumn: Campaign.record_id
+	toColumn: Profiles.record_id
+
+relationship Predictions_Profiles
+	fromColumn: Predictions.record_id
+	toColumn: Profiles.record_id
+

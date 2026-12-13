@@ -1,0 +1,13 @@
+{
+  "name": "Bank marketing",
+  "dataColors": [
+    "#0B8084",
+    "#163458",
+    "#448BB6",
+    "#DA9437",
+    "#695D9D"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#142F4B",
+  "tableAccent": "#0B8084"
+}

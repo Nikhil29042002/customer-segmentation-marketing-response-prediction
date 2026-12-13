@@ -1,0 +1,97 @@
+table Campaign
+	lineageTag: 8504b5c3-9a84-4523-898c-ac63c8f22509
+
+	column record_id
+		dataType: int64
+		lineageTag: 2d74e309-fdc6-4e52-be3a-0422065b199d
+		summarizeBy: none
+		sourceColumn: record_id
+
+	column contact
+		dataType: string
+		lineageTag: afa21496-6290-42e6-9b79-3c53fc87f691
+		summarizeBy: none
+		sourceColumn: contact
+
+	column day
+		dataType: double
+		lineageTag: 9fce610a-0818-4e51-b3e6-c205d4ecc865
+		summarizeBy: none
+		sourceColumn: day
+
+	column month
+		dataType: string
+		lineageTag: 468d8df5-836b-4d3d-bf1d-2bcbd7d66cc7
+		summarizeBy: none
+		sourceColumn: month
+
+	column duration
+		dataType: double
+		lineageTag: ce544c60-f02b-4f5b-8beb-22cf079cd477
+		summarizeBy: none
+		sourceColumn: duration
+
+	column campaign
+		dataType: double
+		lineageTag: b23db54e-ed0a-4970-ac25-8831670fbba4
+		summarizeBy: none
+		sourceColumn: campaign
+
+	column pdays
+		dataType: double
+		lineageTag: 7e5c2986-ed10-41d7-8f8a-410d4e0c1642
+		summarizeBy: none
+		sourceColumn: pdays
+
+	column previous
+		dataType: double
+		lineageTag: 01f63c9c-4617-4b7e-b3c7-9e150d8ad715
+		summarizeBy: none
+		sourceColumn: previous
+
+	column poutcome
+		dataType: string
+		lineageTag: 13e05690-69eb-4a1e-9c06-c492558c5fc3
+		summarizeBy: none
+		sourceColumn: poutcome
+
+	column y
+		dataType: int64
+		lineageTag: c5d9cf56-fa9e-40ce-bf54-8cad17add63f
+		summarizeBy: none
+		sourceColumn: y
+
+	column previously_contacted
+		dataType: double
+		lineageTag: 082d6374-f001-404f-89ec-1027bade435d
+		summarizeBy: none
+		sourceColumn: previously_contacted
+
+	column previous_campaign_success
+		dataType: double
+		lineageTag: 8cb78bca-35db-43ce-a28b-5f48eff1d5b1
+		summarizeBy: none
+		sourceColumn: previous_campaign_success
+
+	column days_since_previous_contact
+		dataType: double
+		lineageTag: 69720d7b-07a0-4519-99be-59ee521bb020
+		summarizeBy: none
+		sourceColumn: days_since_previous_contact
+
+	column campaign_contact_group
+		dataType: string
+		lineageTag: 98d9d394-1ce8-44ae-af1d-a50944bd6f65
+		summarizeBy: none
+		sourceColumn: campaign_contact_group
+
+	column month_number
+		dataType: int64
+		lineageTag: dbe0be94-8c78-419a-94f1-e41239f06f2e
+		summarizeBy: none
+		sourceColumn: month_number
+
+	partition Campaign = m
+		mode: import
+		source = Bank[Campaign]
+

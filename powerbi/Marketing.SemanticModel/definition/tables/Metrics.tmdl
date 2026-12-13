@@ -1,0 +1,101 @@
+table Metrics
+	lineageTag: 7dc024f3-1f18-4cd5-a0d2-05d98839b3f4
+
+	measure 'Validation AUC' = CALCULATE(MAX(Metrics[roc_auc]), Metrics[period] = "Validation")
+		formatString: 0.000
+		lineageTag: 268551b8-5359-4094-9681-a63f06083048
+
+	column model
+		dataType: string
+		lineageTag: 4f9c976e-b91e-461d-a8c4-ef7a0b3fb678
+		summarizeBy: none
+		sourceColumn: model
+
+	column train_auc
+		dataType: double
+		lineageTag: 6def0653-1c80-463d-ba40-619e1f74cd6a
+		summarizeBy: none
+		sourceColumn: train_auc
+
+	column gap
+		dataType: double
+		lineageTag: fdb27240-9030-4bea-90d3-db454bb0f717
+		summarizeBy: none
+		sourceColumn: gap
+
+	column accuracy
+		dataType: double
+		lineageTag: 011d9200-fe97-4ba1-b03e-77a8da715e7c
+		summarizeBy: none
+		sourceColumn: accuracy
+
+	column precision
+		dataType: double
+		lineageTag: 1f28e5dc-d4e1-43ea-88a4-1bd23ec52cae
+		summarizeBy: none
+		sourceColumn: precision
+
+	column recall
+		dataType: double
+		lineageTag: 99ff3144-6688-4060-8db6-0ece10bc35d2
+		summarizeBy: none
+		sourceColumn: recall
+
+	column f1
+		dataType: double
+		lineageTag: 4cf5a29d-8ab6-4aa6-906f-195ff7f61c55
+		summarizeBy: none
+		sourceColumn: f1
+
+	column roc_auc
+		dataType: double
+		lineageTag: 1fec3021-d106-41ab-b24c-b26d02c28081
+		summarizeBy: none
+		sourceColumn: roc_auc
+
+	column average_precision
+		dataType: double
+		lineageTag: ad75bbab-9cf1-4af8-9565-5c28d35316e2
+		summarizeBy: none
+		sourceColumn: average_precision
+
+	column log_loss
+		dataType: double
+		lineageTag: f2a91ff5-1dae-4dfd-9bc7-b0686d459ab5
+		summarizeBy: none
+		sourceColumn: log_loss
+
+	column brier
+		dataType: double
+		lineageTag: 4d1f14b5-71b1-40a9-8d48-3ccc5787e386
+		summarizeBy: none
+		sourceColumn: brier
+
+	column lift10
+		dataType: double
+		lineageTag: dcbed715-c398-404b-aa89-a0c6b5f79302
+		summarizeBy: none
+		sourceColumn: lift10
+
+	column lift20
+		dataType: double
+		lineageTag: 601a7b65-5aa2-4cf2-9aad-c4a8aec9a542
+		summarizeBy: none
+		sourceColumn: lift20
+
+	column threshold
+		dataType: double
+		lineageTag: 9bf1f8a0-bbef-4760-9808-3c437caddbf8
+		summarizeBy: none
+		sourceColumn: threshold
+
+	column period
+		dataType: string
+		lineageTag: 4b45a9b2-8b03-41ed-a692-a6cec07ead1b
+		summarizeBy: none
+		sourceColumn: period
+
+	partition Metrics = m
+		mode: import
+		source = Bank[Metrics]
+

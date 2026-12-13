@@ -1,0 +1,53 @@
+Records = COUNTROWS(Profiles)
+
+Subscriptions = SUM(Campaign[y])
+
+Conversion Rate = DIVIDE([Subscriptions], [Records])
+
+Mean Balance = AVERAGE(Profiles[balance])
+
+Campaign Contacts = SUM(Campaign[campaign])
+
+Historical Cost EUR = [Campaign Contacts] * 2
+
+Historical Contribution EUR = [Subscriptions] * 100
+
+Historical ROI = DIVIDE([Historical Contribution EUR] - [Historical Cost EUR], [Historical Cost EUR])
+
+Segment Share = DIVIDE([Records], CALCULATE([Records], ALLSELECTED(Profiles[name])))
+
+Personal Loan Share = AVERAGE(Profiles[has_personal_loan])
+
+Housing Share = AVERAGE(Profiles[has_housing_loan])
+
+Scored Records = COUNTROWS(Predictions)
+
+Mean Propensity = AVERAGE(Predictions[probability])
+
+Decile Response = AVERAGE(Predictions[y])
+
+Test AUC = CALCULATE(MAX(Metrics[roc_auc]), Metrics[period] = "Test")
+
+Test Precision = CALCULATE(MAX(Metrics[precision]), Metrics[period] = "Test")
+
+Test Recall = CALCULATE(MAX(Metrics[recall]), Metrics[period] = "Test")
+
+Test F1 = CALCULATE(MAX(Metrics[f1]), Metrics[period] = "Test")
+
+Contacts Selected = SELECTEDVALUE(Simulation[targeted])
+
+Simulated Rate = SELECTEDVALUE(Simulation[rate])
+
+Estimated Cost = SELECTEDVALUE(Simulation[cost])
+
+Estimated Contribution = SELECTEDVALUE(Simulation[contribution])
+
+Estimated Profit = SELECTEDVALUE(Simulation[profit])
+
+Estimated ROI = DIVIDE([Estimated Profit], [Estimated Cost])
+
+Acquisition Cost = DIVIDE([Estimated Cost], SELECTEDVALUE(Simulation[conversions]))
+
+Conversion Improvement = DIVIDE(SELECTEDVALUE(Simulation[improvement_pct]), 100)
+
+Conversion Lift = SELECTEDVALUE(Simulation[lift])

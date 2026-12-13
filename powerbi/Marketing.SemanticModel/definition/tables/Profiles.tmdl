@@ -1,0 +1,230 @@
+table Profiles
+	lineageTag: 37006ec3-164e-4186-b361-6c86c2b5c571
+
+	measure Records = COUNTROWS(Profiles)
+		formatString: #,0
+		lineageTag: 2e3b358e-165a-417b-86a3-25aa3fd25118
+
+	measure Subscriptions = SUM(Campaign[y])
+		formatString: #,0
+		lineageTag: fb9f54db-d5e4-4be3-b9ce-f099909448bc
+
+	measure 'Conversion Rate' = DIVIDE([Subscriptions], [Records])
+		formatString: 0.00%
+		lineageTag: 608709d2-f101-4dc5-a97e-3ea03b54fea9
+
+	measure 'Mean Balance' = AVERAGE(Profiles[balance])
+		formatString: #,0.00
+		lineageTag: 9a35fdef-0dfe-41c8-9c04-e3303278d885
+
+	measure 'Campaign Contacts' = SUM(Campaign[campaign])
+		formatString: #,0
+		lineageTag: 9430e546-94fa-4e8d-ac4b-4c6276753cba
+
+	measure 'Historical Cost EUR' = [Campaign Contacts] * 2
+		formatString: #,0.00
+		lineageTag: f2d86032-718a-4245-b129-beed53cad85c
+
+	measure 'Historical Contribution EUR' = [Subscriptions] * 100
+		formatString: #,0.00
+		lineageTag: 6b675cef-14e8-41c0-b600-6ea12d4e69e3
+
+	measure 'Historical ROI' = DIVIDE([Historical Contribution EUR] - [Historical Cost EUR], [Historical Cost EUR])
+		formatString: 0.00%
+		lineageTag: a51f030c-ed8f-43b5-a6bd-e64a07e231cd
+
+	measure 'Segment Share' = DIVIDE([Records], CALCULATE([Records], ALLSELECTED(Profiles[name])))
+		formatString: 0.00%
+		lineageTag: 836d416f-ec5a-48ea-a471-9c9f6d055c63
+
+	measure 'Personal Loan Share' = AVERAGE(Profiles[has_personal_loan])
+		formatString: 0.00%
+		lineageTag: 7af202ea-e4fa-45e7-875c-66ea709b6740
+
+	measure 'Housing Share' = AVERAGE(Profiles[has_housing_loan])
+		formatString: 0.00%
+		lineageTag: df6b9e52-d7b3-49fa-a28d-4857b39bf86a
+
+	measure 'Scored Records' = COUNTROWS(Predictions)
+		formatString: #,0
+		lineageTag: d750dc4b-2082-4574-96d0-10f8efbc7abf
+
+	measure 'Mean Propensity' = AVERAGE(Predictions[probability])
+		formatString: 0.00%
+		lineageTag: 3c31d599-3b8d-47bf-9153-6abfbafa9291
+
+	measure 'Decile Response' = AVERAGE(Predictions[y])
+		formatString: 0.00%
+		lineageTag: c89220fa-6db4-4a6e-93ec-102d8e1fafb2
+
+	measure 'Test AUC' = CALCULATE(MAX(Metrics[roc_auc]), Metrics[period] = "Test")
+		formatString: 0.000
+		lineageTag: 6db709b6-d195-4df0-ba60-67fedf4b6156
+
+	measure 'Test Precision' = CALCULATE(MAX(Metrics[precision]), Metrics[period] = "Test")
+		formatString: 0.00%
+		lineageTag: ac0cd513-45e3-4d90-bb19-35c7803e972f
+
+	measure 'Test Recall' = CALCULATE(MAX(Metrics[recall]), Metrics[period] = "Test")
+		formatString: 0.00%
+		lineageTag: 5b95ffe9-1156-4794-8ee9-7cc42a873a8f
+
+	measure 'Test F1' = CALCULATE(MAX(Metrics[f1]), Metrics[period] = "Test")
+		formatString: 0.000
+		lineageTag: 5d1d7e36-c3fb-4949-98f1-c501b2ad4445
+
+	measure 'Contacts Selected' = SELECTEDVALUE(Simulation[targeted])
+		formatString: #,0
+		lineageTag: 7fa23ef3-1a17-411b-bd49-36b4c1abe8c3
+
+	measure 'Simulated Rate' = SELECTEDVALUE(Simulation[rate])
+		formatString: 0.00%
+		lineageTag: 5fe8a52d-a655-4e82-b18b-39b2440dbc5a
+
+	measure 'Estimated Cost' = SELECTEDVALUE(Simulation[cost])
+		formatString: #,0.00
+		lineageTag: d41f934a-85eb-4c12-9872-db7217795704
+
+	measure 'Estimated Contribution' = SELECTEDVALUE(Simulation[contribution])
+		formatString: #,0.00
+		lineageTag: af82617f-99b1-4af0-9ff6-db2921081b3b
+
+	measure 'Estimated Profit' = SELECTEDVALUE(Simulation[profit])
+		formatString: #,0.00
+		lineageTag: 54fb81fd-529d-4bb5-abcf-6927fc917c25
+
+	measure 'Estimated ROI' = DIVIDE([Estimated Profit], [Estimated Cost])
+		formatString: 0.00%
+		lineageTag: ce0b5130-bb8f-4e37-ac3c-164d11222012
+
+	measure 'Acquisition Cost' = DIVIDE([Estimated Cost], SELECTEDVALUE(Simulation[conversions]))
+		formatString: #,0.00
+		lineageTag: 7fb2fb90-76fc-4055-9b71-2fb9ec4ab49f
+
+	measure 'Conversion Improvement' = DIVIDE(SELECTEDVALUE(Simulation[improvement_pct]), 100)
+		formatString: 0.00%
+		lineageTag: 0500e2a2-b8d3-4f7c-b3a2-bec02f4afa0b
+
+	measure 'Conversion Lift' = SELECTEDVALUE(Simulation[lift])
+		formatString: 0.000
+		lineageTag: 48dd8f0f-ddce-4f85-bcba-ac85de8bdbe6
+
+	column record_id
+		dataType: int64
+		lineageTag: 9aadd0b6-dc2e-4085-9384-9c011a74ae0e
+		summarizeBy: none
+		sourceColumn: record_id
+
+	column age
+		dataType: double
+		lineageTag: 695ef5f8-fdfe-4eb9-b545-e45efac06f20
+		summarizeBy: none
+		sourceColumn: age
+
+	column job
+		dataType: string
+		lineageTag: a83dc4fa-2aee-4fee-a341-f394b8c80755
+		summarizeBy: none
+		sourceColumn: job
+
+	column marital
+		dataType: string
+		lineageTag: 3807f6dc-3524-41ee-b23f-31273bd82d86
+		summarizeBy: none
+		sourceColumn: marital
+
+	column education
+		dataType: string
+		lineageTag: b0f28fdb-b6e7-40fa-b45b-467723686df3
+		summarizeBy: none
+		sourceColumn: education
+
+	column default
+		dataType: string
+		lineageTag: 8ba45518-e3bb-442b-8da5-ad09c7a06e0b
+		summarizeBy: none
+		sourceColumn: default
+
+	column balance
+		dataType: double
+		lineageTag: e78b875c-ab04-4916-a575-99de91a2e57f
+		summarizeBy: none
+		sourceColumn: balance
+
+	column housing
+		dataType: string
+		lineageTag: 0d4d0371-0614-4e08-9f76-24e7c0e1a3c9
+		summarizeBy: none
+		sourceColumn: housing
+
+	column loan
+		dataType: string
+		lineageTag: ecef11e9-9026-499f-bd09-3ffd0e077bdb
+		summarizeBy: none
+		sourceColumn: loan
+
+	column age_group
+		dataType: string
+		lineageTag: cda85152-1af2-411e-9945-f9189aa49274
+		summarizeBy: none
+		sourceColumn: age_group
+
+	column balance_category
+		dataType: string
+		lineageTag: 7e9c4a87-11d6-4987-8b68-1a6733da3776
+		summarizeBy: none
+		sourceColumn: balance_category
+
+	column has_personal_loan
+		dataType: double
+		lineageTag: a6e66c0f-81fd-4457-abf1-f31e58f77e9e
+		summarizeBy: none
+		sourceColumn: has_personal_loan
+
+	column has_housing_loan
+		dataType: double
+		lineageTag: 071fb6bf-ed2e-4249-80fe-de29e3ce924e
+		summarizeBy: none
+		sourceColumn: has_housing_loan
+
+	column total_loan_types
+		dataType: double
+		lineageTag: abe901c9-d39f-454e-bb4e-8c2ec962d9ab
+		summarizeBy: none
+		sourceColumn: total_loan_types
+
+	column financial_obligation_category
+		dataType: string
+		lineageTag: ca5001f9-eb18-4f0b-b96a-0060561e9b1d
+		summarizeBy: none
+		sourceColumn: financial_obligation_category
+
+	column month
+		dataType: string
+		lineageTag: 8d1cf7a8-e789-45b0-b44e-ae978f2f8a98
+		summarizeBy: none
+		sourceColumn: month
+		sortByColumn: month_number
+
+	column month_number
+		dataType: int64
+		lineageTag: 99e5b0d8-fc09-4979-b578-b9fd4e9bedff
+		summarizeBy: none
+		sourceColumn: month_number
+
+	column segment
+		dataType: int64
+		lineageTag: cbc5dc67-251e-4353-ad2e-27dc5c9074c8
+		summarizeBy: none
+		sourceColumn: segment
+
+	column name
+		dataType: string
+		lineageTag: c5c043ec-766f-42b0-b98f-ad3088c9d4d2
+		summarizeBy: none
+		sourceColumn: name
+
+	partition Profiles = m
+		mode: import
+		source = Bank[Profiles]
+
